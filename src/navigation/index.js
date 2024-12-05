@@ -1,11 +1,13 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-// import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import ProductScreen from '../screens/products/index';
 import HomeScreen from '../screens/home/index';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import LoginScreen from '../screens/login/index';
+import SignUpScreen from '../screens/signup/index';
 
 const Drawer = createDrawerNavigator();
 
@@ -36,11 +38,21 @@ function MyTabs() {
     >
       <Tab.Screen
         name="Home"
-        component={HomeScreen}
+        component={RootStack}
         options={{
           tabBarLabel: 'Home',
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name="home" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Cart"
+        component={ProductScreen}
+        options={{
+          tabBarLabel: 'Cart',
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="cart" color={color} size={size} />
           ),
         }}
       />
@@ -48,29 +60,9 @@ function MyTabs() {
         name="Profile"
         component={ProductScreen}
         options={{
-          tabBarLabel: 'Home',
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="home" color={color} size={size} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="a"
-        component={HomeScreen}
-        options={{
-          tabBarLabel: 'Home',
+          tabBarLabel: 'Profile',
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons name="account" color={color} size={size} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="s"
-        component={ProductScreen}
-        options={{
-          tabBarLabel: 'Home',
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="bell" color={color} size={size} />
           ),
         }}
       />
@@ -78,24 +70,16 @@ function MyTabs() {
   );
 }
 
-// function HomeScreen() {
-//   return (
-//     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor:'#eee' }}>
-//       <Text style={{color:'#ffff'}}>Home Screen</Text>
-//     </View>
-//   );
-// }
+const Stack = createNativeStackNavigator();
 
-// const Stack = createNativeStackNavigator();
-
-// function RootStack() {
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen name="signIn" component={HomeScreen} />
-//       <Stack.Screen name="signUp" component={HomeScreen} />
-//     </Stack.Navigator>
-//   );
-// }
+function RootStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name="signIn" component={LoginScreen} />
+      <Stack.Screen name="signUp" component={SignUpScreen} />
+    </Stack.Navigator>
+  );
+}
 
 export default function RootRoute() {
   return (
