@@ -91,7 +91,8 @@ function MyTabs() {
 // function RootStack() {
 //   return (
 //     <Stack.Navigator>
-//       <Stack.Screen name="Home" component={HomeScreen} />
+//       <Stack.Screen name="signIn" component={HomeScreen} />
+//       <Stack.Screen name="signUp" component={HomeScreen} />
 //     </Stack.Navigator>
 //   );
 // }
