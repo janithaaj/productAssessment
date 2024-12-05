@@ -1,9 +1,15 @@
 import React from 'react';
-import { View, StyleSheet, Image, Text } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  Image,
+  Text,
+  ImageSourcePropType,
+} from 'react-native';
 import PrimaryButton from '../button';
 
 type ProductCardProps = {
-  ProductImage: string;
+  ProductImage: ImageSourcePropType;
   ProductName: string;
   productDescription: string;
   productOnPress: () => void;
@@ -18,7 +24,7 @@ const ProductCard = ({
   return (
     <View style={styles.productCard}>
       <View style={styles.productImageWrapper}>
-        <Image style={styles.productImage} src={ProductImage} />
+        <Image style={styles.productImage} source={ProductImage} />
       </View>
 
       <View style={styles.productContentWrapper}>
