@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import ProductCard from '../../components/productCards/index';
-import ProductImage from '../../assets/images/product_image.png';
+import ProductImage from '../../assets/images/product_image.png'; 
 const HomeScreen = () => {
   return (
     <ScrollView style={styles.homeMainContainer}>

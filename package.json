@@ -8,9 +8,8 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "prepare": "husky",
-    "build": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx}\""
+    "build": "tsc --noEmit"
+    
   },
   "dependencies": {
     "@react-navigation/bottom-tabs": "^7.0.14",
@@ -67,11 +66,6 @@
   },
   "engines": {
     "node": ">=18"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ]
   }
+  
 }

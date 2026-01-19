@@ -1,25 +1,22 @@
 import React, { useState, useEffect } from 'react';
+import { StatusBar } from 'expo-status-bar';
 import {
   StyleSheet,
   Text,
   View,
+  ScrollView,
   ActivityIndicator,
   FlatList,
   Image,
 } from 'react-native';
 import PrimaryCard from '../../components/cards/index';
+import { useFocusEffect } from '@react-navigation/native';
 import axios from 'axios';
-import { useTranslation } from 'react-i18next';
-import PropTypes from 'prop-types';
 
 const API_KEY = 'AIzaSyBLFEYE8sOi5SC5Q-qQwAKCyJ1iN9euDUs';
-const CHANNEL_IDS = {
-  en: 'UCNTImXpZuWfgmB5n5ncIoNQ', // English channel
-  fr: 'UCwTkvCz1d-3F1bXbqzfedVQ', // Sinhala channel (replace with actual ID)
-};
+const CHANNEL_ID = 'UCwTkvCz1d-3F1bXbqzfedVQ';
 
 export default function ContactScreen({ navigation }) {
-  const { i18n } = useTranslation();
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [channelDestails, setChannelDetails] = useState({
@@ -28,63 +25,58 @@ export default function ContactScreen({ navigation }) {
     title: '',
     playListId: '',
   });
-  const [channelId, setChannelId] = useState(
-    CHANNEL_IDS[i18n.language] || CHANNEL_IDS.en,
-  );
 
-  useEffect(() => {
-    // Update channelId when language changes
-    setChannelId(CHANNEL_IDS[i18n.language] || CHANNEL_IDS.en);
-  }, [i18n.language]);
-
-  useEffect(() => {
-    setLoading(true);
-    const fetchChannel = async () => {
-      const parameters = new URLSearchParams({
-        part: 'snippet, contentDetails, statistics',
-        id: channelId,
-        key: API_KEY,
-      });
-      try {
-        const response = await axios.get(
-          `https://youtube.googleapis.com/youtube/v3/channels?${parameters.toString()}`,
-        );
-        const channel = response.data.items[0];
-        setChannelDetails({
-          image: channel.snippet.thumbnails.high.url,
-          title: channel.snippet.title,
-          subscribers: channel.statistics.subscriberCount,
-          playListId: channel.contentDetails.relatedPlaylists.uploads,
+  useFocusEffect(
+    React.useCallback(() => {
+      const fetchChannel = async () => {
+        const parameters = new URLSearchParams({
+          part: 'snippet, contentDetails, statistics',
+          id: CHANNEL_ID,
+          key: API_KEY,
         });
-        fetchVideos(channel.contentDetails.relatedPlaylists.uploads);
-      } catch (error) {
-        console.error('Error fetching videos:', error);
-        setLoading(false);
-      }
-    };
-    const fetchVideos = async playListId => {
-      const parameters = new URLSearchParams({
-        part: 'snippet',
-        playlistId: playListId,
-        maxResults: '50',
-        order: 'date',
-        key: API_KEY,
-      });
-      try {
-        const response = await axios.get(
-          `https://youtube.googleapis.com/youtube/v3/playlistItems?${parameters.toString()}`,
-        );
-        setVideos(response.data.items);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching videos:', error);
-        setLoading(false);
-      }
-    };
-    if (channelId) {
-      fetchChannel();
-    }
-  }, [channelId]);
+        try {
+          const response = await axios.get(
+            `https://youtube.googleapis.com/youtube/v3/channels?${parameters.toString()}`,
+          );
+          const channel = response.data.items[0];
+
+          setChannelDetails({
+            image: channel.snippet.thumbnails.high.url,
+            title: channel.snippet.title,
+            subscribers: channel.statistics.subscriberCount,
+            playListId: channel.contentDetails.relatedPlaylists.uploads,
+          });
+
+          fetchVideos(channel.contentDetails.relatedPlaylists.uploads);
+          setLoading(false);
+        } catch (error) {
+          console.error('Error fetching videos:', error);
+          setLoading(false);
+        }
+      };
+      const fetchVideos = async playListId => {
+        const parameters = new URLSearchParams({
+          part: 'snippet',
+          playlistId: playListId,
+          maxResults: '50',
+          order: 'date',
+          key: API_KEY,
+        });
+        try {
+          const response = await axios.get(
+            `https://youtube.googleapis.com/youtube/v3/playlistItems?${parameters.toString()}`,
+          );
+          setVideos(response.data.items);
+          setLoading(false);
+        } catch (error) {
+          console.error('Error fetching videos:', error);
+          setLoading(false);
+        }
+      };
+
+      fetchChannel(); // Call fetchVideos inside the useCallback hook
+    }, []), // Ensure useEffect runs only once
+  );
 
   const playVideo = (videoId, description) => {
     navigation.navigate('VideoPlay', {
@@ -94,6 +86,7 @@ export default function ContactScreen({ navigation }) {
   };
 
   const renderVideoItem = ({ item }) => (
+   
     <PrimaryCard
       key={item.playlistId}
       name={item.snippet.title}
@@ -149,14 +142,11 @@ export default function ContactScreen({ navigation }) {
   );
 }
 
-ContactScreen.propTypes = {
-  navigation: PropTypes.object.isRequired,
-};
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
+    
   },
   scrollView: {
     flex: 1,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, View, ScrollView, StatusBar, Linking } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import PrimaryCard from '../../components/cards/index';
@@ -7,12 +7,16 @@ import FacebookBackImage_02 from '../../assets/images/facebook_image_2.jpg';
 import FacebookBackImage_03 from '../../assets/images/facebook_image_3.jpg';
 import FacebookBackImage_04 from '../../assets/images/facebook_image_4.jpg';
 import { useTranslation } from 'react-i18next';
+// import i18n from '../../../i18n';
 
-export default function HomeScreen() {
+// import { I18n } from 'i18n-js';
+
+export default function HomeScreen(props) {
+  useEffect(() => {}, []);
   const onPress = url => {
     Linking.openURL(url);
   };
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <SafeAreaProvider>
       <ScrollView style={styles.scrollView}>
